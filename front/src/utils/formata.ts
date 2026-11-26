@@ -1,4 +1,4 @@
-export const apiUrl = import.meta.env.VITE_API_URL
+export const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
 export function moeda(valor: string | number) {
   return Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
