@@ -1,7 +1,7 @@
 # 🛒 Mercado do Gogó — Trabalho #2 (Pacotes Extras)
 
 Site de um mercado com produtos de **Alimentação**, **Hortifruti** e **Limpeza**.
-Pacote demonstrado: **TanStack Table** (`@tanstack/react-table` v8), na página **Gestão de Produtos**.
+Pacote demonstrado: **TanStack Table** (`@tanstack/react-table` v8), na página **Gestão de Produtos** da área do administrador (`/admin`).
 
 Programação Full Stack · Prof. Edécio Fernando Iepsen · ADS UniSenac Pelotas
 
@@ -13,6 +13,15 @@ api/            Express + Prisma (PostgreSQL / Neon) + Zod + Multer + Cloudinary
 database/       script do banco para o Neon (tabelas + 3 categorias + 30 produtos)
 apresentacao/   slides do trabalho (TanStack_Table_Mercado_do_Gogo.pptx)
 ```
+
+## Áreas do site
+
+| Área | Endereço | Páginas |
+|---|---|---|
+| **Loja (cliente)** | `http://localhost:5173/` | Vitrine (ofertas, categorias, busca) e detalhes do produto |
+| **Administração** | `http://localhost:5173/admin` | Gestão de Produtos (**TanStack Table**), novo produto, editar produto e fotos |
+
+O link **"Área do administrador"** fica no rodapé da loja; na administração, **"Ver loja ↗"** abre a loja.
 
 ## Como rodar
 

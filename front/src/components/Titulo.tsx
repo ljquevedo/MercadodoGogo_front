@@ -5,6 +5,7 @@ const linkClasse = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-white text-folha-700' : 'text-folha-50 hover:bg-folha-600'
   }`
 
+// Cabeçalho da loja (cliente)
 export default function Titulo() {
   return (
     <header className="bg-folha-700 text-white">
@@ -18,8 +19,6 @@ export default function Titulo() {
         </Link>
         <nav className="flex gap-1">
           <NavLink to="/" end className={linkClasse}>Vitrine</NavLink>
-          <NavLink to="/produtos" end className={linkClasse}>Gestão de Produtos</NavLink>
-          <NavLink to="/produtos/novo" className={linkClasse}>+ Novo Produto</NavLink>
         </nav>
       </div>
     </header>

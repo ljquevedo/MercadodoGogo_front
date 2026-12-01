@@ -114,7 +114,7 @@ export default function TabelaProdutos() {
     col.accessor('nome', {
       header: 'Produto',
       cell: info => (
-        <Link to={`/detalhes/${info.row.original.id}`} className="font-medium hover:text-folha-700">
+        <Link to={`/detalhes/${info.row.original.id}`} target="_blank" title="Ver na loja" className="font-medium hover:text-folha-700">
           {info.getValue()}
           {info.row.original.destaque && <span className="ml-2 text-[10px] bg-tomate text-white px-1.5 py-0.5 rounded-full align-middle">OFERTA</span>}
         </Link>
@@ -176,7 +176,7 @@ export default function TabelaProdutos() {
       header: '',
       cell: ({ row }) => (
         <div className="flex gap-1 justify-end">
-          <Link to={`/produtos/${row.original.id}/editar`}
+          <Link to={`/admin/produtos/${row.original.id}/editar`}
             className="px-2.5 py-1 rounded-full text-xs font-medium ring-1 ring-stone-300 hover:bg-stone-100">Editar</Link>
           <button onClick={() => confirmaExclusao(row.original)}
             className="px-2.5 py-1 rounded-full text-xs font-medium text-tomate ring-1 ring-red-200 hover:bg-red-50">Excluir</button>
@@ -219,7 +219,7 @@ export default function TabelaProdutos() {
           <h1 className="font-display text-3xl font-extrabold">Gestão de Produtos</h1>
           <p className="text-sm text-stone-500">Tabela construída com <code className="bg-stone-200/70 px-1.5 rounded">@tanstack/react-table</code></p>
         </div>
-        <Link to="/produtos/novo" className="rounded-full bg-folha-600 hover:bg-folha-700 text-white px-5 py-2.5 text-sm font-medium">
+        <Link to="/admin/produtos/novo" className="rounded-full bg-folha-600 hover:bg-folha-700 text-white px-5 py-2.5 text-sm font-medium">
           + Novo produto
         </Link>
       </div>

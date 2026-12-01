@@ -65,12 +65,6 @@ export default function Detalhes() {
           </p>
           {produto.destaque && <p className="mt-2 text-sm font-semibold text-tomate">🔥 Oferta da semana</p>}
 
-          <div className="mt-auto pt-6">
-            <Link to={`/produtos/${produto.id}/editar`}
-              className="inline-block rounded-full bg-stone-900 text-white px-5 py-2.5 text-sm font-medium hover:bg-stone-700">
-              Editar produto e fotos
-            </Link>
-          </div>
         </div>
       </section>
     </div>

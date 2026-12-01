@@ -59,7 +59,7 @@ export default function FormProduto() {
       return
     }
     toast.success(editando ? 'Produto alterado!' : 'Produto cadastrado! Agora envie as fotos.')
-    if (!editando) navigate(`/produtos/${dados.id}/editar`)
+    if (!editando) navigate(`/admin/produtos/${dados.id}/editar`)
   }
 
   // Upload com Multer: os dados vão como multipart/form-data, o arquivo no campo "imagem"
@@ -90,7 +90,7 @@ export default function FormProduto() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 mt-8">
-      <Link to="/produtos" className="text-sm text-folha-700 hover:underline">← Voltar à gestão de produtos</Link>
+      <Link to="/admin" className="text-sm text-folha-700 hover:underline">← Voltar à gestão de produtos</Link>
       <h1 className="mt-2 font-display text-3xl font-extrabold">{editando ? 'Editar produto' : 'Novo produto'}</h1>
 
       <div className="mt-6 grid md:grid-cols-[1fr_340px] gap-6 items-start">
@@ -137,8 +137,8 @@ export default function FormProduto() {
               {editando ? 'Salvar alterações' : 'Cadastrar'}
             </button>
             {editando && (
-              <Link to={`/detalhes/${produtoId}`} className="rounded-full ring-1 ring-stone-300 px-5 py-2.5 text-sm font-medium hover:bg-stone-50">
-                Ver na vitrine
+              <Link to={`/detalhes/${produtoId}`} target="_blank" className="rounded-full ring-1 ring-stone-300 px-5 py-2.5 text-sm font-medium hover:bg-stone-50">
+                Ver na loja ↗
               </Link>
             )}
           </div>

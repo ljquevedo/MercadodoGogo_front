@@ -12,7 +12,9 @@ export default function Home() {
   const [carregando, setCarregando] = useState(true)
 
   useEffect(() => {
-    fetch(`${apiUrl}/categorias`).then(r => r.json()).then(setCategorias)
+    fetch(`${apiUrl}/categorias`).then(r => r.json())
+      .then(d => setCategorias(Array.isArray(d) ? d : []))
+      .catch(() => setCategorias([]))
   }, [])
 
   useEffect(() => {
@@ -21,8 +23,13 @@ export default function Home() {
       const url = termo
         ? `${apiUrl}/produtos/pesquisa/${encodeURIComponent(termo)}`
         : `${apiUrl}/produtos${categoriaId ? `?categoriaId=${categoriaId}` : ''}`
-      const response = await fetch(url)
-      setProdutos(await response.json())
+      try {
+        const response = await fetch(url)
+        const dados = await response.json()
+        setProdutos(Array.isArray(dados) ? dados : [])
+      } catch {
+        setProdutos([])
+      }
       setCarregando(false)
     }
     buscaDados()
